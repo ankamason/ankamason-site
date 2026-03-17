@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anka Mason — Developer · Founder · Writer</title>
+  <meta name="description" content="Anka Mason, JD — ML/AI Legal Analyst, independent developer building the fragrance intelligence ecosystem, author, and writer. Based in Berlin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --snow: #EDF0EC;
+      --warm-white: #E3E1DA;
+      --light-gray: #D8D4C9;
+      --warm-beige: #C8C2B0;
+      --taupe: #AEA28C;
+      --dark-taupe: #978B76;
+      --cool-gray: #BFC3BC;
+      --mid-gray: #A1A69C;
+      --sage: #B6BBB0;
+      --dusty-blue: #97A8B6;
+      --deep-navy: #475F76;
+      --charcoal: #384D5C;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--snow);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── ANIMATIONS ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .reveal {
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .reveal-1 { animation-delay: 0.1s; }
+    .reveal-2 { animation-delay: 0.25s; }
+    .reveal-3 { animation-delay: 0.4s; }
+    .reveal-4 { animation-delay: 0.55s; }
+    .reveal-5 { animation-delay: 0.7s; }
+
+    /* ── LAYOUT ─────────────────────────────────── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      background: var(--charcoal);
+      color: var(--snow);
+      padding: 4rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border: 1px solid rgba(237,240,236,0.08);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 40px;
+      width: 200px; height: 200px;
+      border: 1px solid rgba(237,240,236,0.06);
+      border-radius: 50%;
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+    }
+    .header-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dusty-blue);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      line-height: 1.0;
+      color: var(--snow);
+      margin-bottom: 0.5rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--dusty-blue);
+    }
+    .header-title {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--cool-gray);
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+    .header-title strong {
+      color: var(--warm-white);
+      font-weight: 500;
+    }
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .header-links a {
+      font-size: 12px;
+      font-family: var(--font-sans);
+      color: var(--dusty-blue);
+      text-decoration: none;
+      border: 1px solid rgba(151,168,182,0.35);
+      padding: 5px 14px;
+      border-radius: 2px;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+    }
+    .header-links a:hover {
+      background: rgba(151,168,182,0.15);
+      color: var(--snow);
+    }
+
+    /* QR code block */
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .qr-block img {
+      width: 110px;
+      height: 110px;
+      border: 3px solid var(--warm-white);
+      border-radius: 4px;
+      background: white;
+      display: block;
+    }
+    .qr-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      text-align: center;
+    }
+
+    /* ── SECTION LAYOUT ─────────────────────────── */
+    main { padding: 0 0 5rem; }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--light-gray);
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+
+    /* ── ABOUT ──────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-thesis {
+      background: var(--warm-white);
+      border-left: 3px solid var(--deep-navy);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .about-thesis p {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--charcoal);
+      font-style: italic;
+    }
+    .about-body p {
+      font-size: 14px;
+      color: var(--dark-taupe);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+    .sign-off {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--taupe);
+      margin-top: 1.25rem;
+    }
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 1.5rem;
+    }
+    .lang-pill {
+      font-size: 11px;
+      font-family: var(--font-sans);
+      letter-spacing: 0.06em;
+      color: var(--deep-navy);
+      border: 1px solid var(--dusty-blue);
+      padding: 3px 12px;
+      border-radius: 2px;
+    }
+
+    /* ── ECOSYSTEM ──────────────────────────────── */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--light-gray);
+      border: 1px solid var(--light-gray);
+    }
+    .eco-card {
+      background: var(--snow);
+      padding: 2rem 1.75rem;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .eco-card:hover { background: var(--warm-white); }
+    .eco-status {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .status-live { background: #d4e8d4; color: #2a5a2a; }
+    .status-building { background: #f0e8d4; color: #5a3a10; }
+    .eco-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+    .eco-card p {
+      font-size: 13px;
+      color: var(--dark-taupe);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .eco-link {
+      font-size: 12px;
+      color: var(--deep-navy);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--dusty-blue);
+      padding-bottom: 1px;
+      transition: opacity 0.2s;
+    }
+    .eco-link:hover { opacity: 0.6; }
+    .eco-accent {
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px;
+      width: 100%;
+    }
+    .eco-green { background: #5a8a5a; }
+    .eco-navy { background: var(--deep-navy); }
+    .eco-taupe { background: var(--taupe); }
+
+    /* ── EXPERIENCE ─────────────────────────────── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--warm-white);
+    }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-meta { padding-top: 3px; }
+    .exp-co {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--deep-navy);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .exp-dates {
+      font-size: 12px;
+      color: var(--taupe);
+      line-height: 1.5;
+    }
+    .exp-role {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+    .exp-body {
+      font-size: 13px;
+      color: var(--dark-taupe);
+      line-height: 1.75;
+    }
+    .exp-body ul {
+      padding-left: 1rem;
+      margin-top: 0.5rem;
+    }
+    .exp-body li {
+      margin-bottom: 4px;
+    }
+
+    /* ── PUBLICATIONS ───────────────────────────── */
+    .pub-list { display: flex; flex-direction: column; gap: 0; }
+    .pub-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--warm-white);
+    }
+    .pub-item:last-child { border-bottom: none; }
+    .pub-year {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--warm-beige);
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .pub-publisher {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-top: 4px;
+    }
+    .pub-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .pub-desc {
+      font-size: 13px;
+      color: var(--dark-taupe);
+      line-height: 1.75;
+      margin-bottom: 0.75rem;
+    }
+    .pub-link {
+      font-size: 12px;
+      color: var(--deep-navy);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--dusty-blue);
+      padding-bottom: 1px;
+    }
+    .pub-link:hover { opacity: 0.65; }
+
+    /* ── CONFERENCES ────────────────────────────── */
+    .conf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--light-gray);
+      border: 1px solid var(--light-gray);
+    }
+    .conf-item {
+      background: var(--snow);
+      padding: 1.5rem;
+    }
+    .conf-year-badge {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--warm-beige);
+      margin-bottom: 4px;
+    }
+    .conf-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .conf-loc {
+      font-size: 12px;
+      color: var(--taupe);
+    }
+
+    /* ── DEV PROJECTS ───────────────────────────── */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .dev-card {
+      border: 1px solid var(--light-gray);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .dev-card:hover { border-color: var(--dusty-blue); }
+    .dev-lang {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dusty-blue);
+      margin-bottom: 0.5rem;
+    }
+    .dev-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .dev-desc {
+      font-size: 13px;
+      color: var(--dark-taupe);
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── SKILLS ─────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .skill-group-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .skill-list li {
+      font-size: 13px;
+      color: var(--dark-taupe);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-list li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--dusty-blue);
+      flex-shrink: 0;
+    }
+
+    /* ── EDUCATION ──────────────────────────────── */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--warm-white);
+    }
+    .edu-row:last-child { border-bottom: none; }
+    .edu-degree {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+    .edu-school {
+      font-size: 13px;
+      color: var(--dark-taupe);
+      margin-top: 2px;
+    }
+    .edu-year {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--warm-beige);
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--charcoal);
+      color: var(--mid-gray);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    footer .footer-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--warm-white);
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1rem 0;
+    }
+    footer a {
+      font-size: 12px;
+      color: var(--dusty-blue);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    footer a:hover { color: var(--snow); }
+    footer p {
+      font-size: 11px;
+      color: var(--mid-gray);
+      letter-spacing: 0.06em;
+      margin-top: 0.5rem;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      .header-inner { grid-template-columns: 1fr; }
+      .qr-block { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .ecosystem-grid { grid-template-columns: 1fr; }
+      .exp-item, .pub-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .exp-meta { padding-top: 0; }
+      .pub-year { font-size: 20px; }
+      .conf-grid { grid-template-columns: 1fr; }
+      .dev-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .edu-row { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div>
+          <p class="header-eyebrow reveal reveal-1">Berlin, Germany · Available globally</p>
+          <h1 class="reveal reveal-2">Anka<br><em>Mason</em></h1>
+          <p class="header-title reveal reveal-3">
+            <strong>JD · Developer · Founder · Writer</strong><br>
+            Building the intelligence layer for the fragrance world.<br>
+            ML/AI Legal Analyst at Trellis.law · Python &amp; Go
+          </p>
+          <div class="header-links reveal reveal-4">
+            <a href="https://ankamason-perfume-app.surge.sh/" target="_blank">My Notes App ↗</a>
+            <a href="https://github.com/ankamason" target="_blank">GitHub ↗</a>
+            <a href="https://brill.com/view/title/35186" target="_blank">Brill, 2019 ↗</a>
+            <a href="https://apollo-magazine.fr/assets/files/apollo-magazine-international_35.pdf" target="_blank">Apollo Magazine ↗</a>
+            <a href="mailto:ankamason@gmail.com">ankamason@gmail.com</a>
+          </div>
+        </div>
+        <div class="qr-block reveal reveal-5">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=384D5C&bgcolor=EDF0EC&data=https%3A%2F%2Fgithub.com%2Fankamason&qzone=1"
+            alt="QR code linking to Anka Mason's GitHub"
+          />
+          <span class="qr-label">Scan to connect</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ── ABOUT ─────────────────────────────── -->
+      <section>
+        <p class="section-label">About</p>
+        <div class="about-grid">
+          <div>
+            <div class="about-thesis">
+              <p>Fragrance is one of the last great un-digitized sensory worlds. I'm building the data and AI layer that changes that.</p>
+            </div>
+            <div class="about-body">
+              <p>My fragrance ecosystem spans three interlocking products: <strong>My Notes</strong>, an AI-powered personal fragrance discovery app; <strong>The Fragrance Heat Index</strong>, a data-driven cultural ranking engine; and the underlying database infrastructure that ties it all together.</p>
+              <p>I come at this as a developer, a JD, and a writer. By day I'm a ML/AI Legal Analyst on the Product Attorney Team at Trellis.law — where I know firsthand what it takes to ship AI features people actually use.</p>
+              <p class="sign-off">Author · Musician · Yogi.</p>
+            </div>
+          </div>
+          <div>
+            <div class="about-body">
+              <p>I am a published author (Brill, 2019), editorial contributor to Apollo Magazine International, and a conference presenter on trauma, intercultural communication, and human rights — Phnom Penh, Lisbon, Oxford, Prague.</p>
+              <p>My writing sits at the intersection of culture, identity, and the future of self-expression. My code sits at the intersection of AI, data engineering, and consumer experience. I find the overlap between the two and build there.</p>
+            </div>
+            <div class="lang-row">
+              <span class="lang-pill">English — native</span>
+              <span class="lang-pill">French — fluent</span>
+              <span class="lang-pill">German — fluent</span>
+              <span class="lang-pill">Spanish - (translation)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FRAGRANCE ECOSYSTEM ───────────────── -->
+      <section>
+        <p class="section-label">The fragrance ecosystem</p>
+        <div class="ecosystem-grid">
+          <div class="eco-card">
+            <div class="eco-accent eco-green"></div>
+            <span class="eco-status status-live">Live — v.1</span>
+            <h3>My Notes Personal Perfume App™</h3>
+            <p>Intelligent fragrance discovery powered by AI recommendations, advanced search algorithms, and personalized collection analytics. The consumer entry point into the ecosystem.</p>
+            <a class="eco-link" href="https://ankamason-perfume-app.surge.sh/" target="_blank">ankamason-perfume-app.surge.sh ↗</a>
+          </div>
+          <div class="eco-card">
+            <div class="eco-accent eco-navy"></div>
+            <span class="eco-status status-building">In development</span>
+            <h3>The Fragrance Heat Index</h3>
+            <p>A data-driven ranking of the world's most talked-about fragrances — tracking social buzz, search momentum, community ratings, retail signals, and press coverage. Think Billboard charts, but for scent.</p>
+            <span style="font-size:12px; color:var(--taupe); font-style:italic;">Python · Flask · Supabase</span>
+          </div>
+          <div class="eco-card">
+            <div class="eco-accent eco-taupe"></div>
+            <span class="eco-status status-building">Building</span>
+            <h3>Fragrance Intelligence Database</h3>
+            <p>The backbone of the ecosystem — a structured, queryable database built on Supabase, designed to power both the app and the Heat Index with real-time data pipelines.</p>
+            <span style="font-size:12px; color:var(--taupe); font-style:italic;">Supabase · PostgreSQL · Python</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── EXPERIENCE ────────────────────────── -->
+      <section>
+        <p class="section-label">Experience</p>
+        <div class="exp-list">
+
+          <div class="exp-item">
+            <div class="exp-meta">
+              <div class="exp-co">Trellis.law</div>
+              <div class="exp-dates">Aug 2019 — Present<br>Berlin (Remote)</div>
+            </div>
+            <div>
+              <div class="exp-role">ML/AI Legal Analyst<br>Product Attorney Team</div>
+              <div class="exp-body">
+                <ul>
+                  <li>Core member of the Product Attorney Team, providing legal analysis and strategic input on AI-powered legal research and case analytics tools used by attorneys nationwide.</li>
+                  <li>Collaborate cross-functionally with engineering and product to develop, evaluate, and refine AI/ML features embedded in Trellis's legal content platform.</li>
+                  <li>Helps shape new AI tool development from requirement definition through to release.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-meta">
+              <div class="exp-co">TransPerfect</div>
+              <div class="exp-dates">Oct 2014 — 2017</div>
+            </div>
+            <div>
+              <div class="exp-role">Certified Professional Translator</div>
+              <div class="exp-body">
+                <ul>
+                  <li>Business law contracts (French–English); technical and medical studies (Spanish–English); patent translations.</li>
+                  <li>Marketing, hospitality, arts &amp; entertainment localization across French, Spanish, Japanese, and Korean.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-meta">
+              <div class="exp-co">Beacon Hill Staffing</div>
+              <div class="exp-dates">Oct 2011 — Mar 2012</div>
+            </div>
+            <div>
+              <div class="exp-role">French–English Document Reviewer</div>
+              <div class="exp-body">Multidistrict litigation document translation and review; first-level and QC review on Catalyst Platforms.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── DEV PROJECTS ──────────────────────── -->
+      <section>
+        <p class="section-label">Development projects</p>
+        <div class="dev-grid">
+          <div class="dev-card">
+            <div class="dev-lang">Python · Google Gemini API</div>
+            <div class="dev-name">AI Agent</div>
+            <div class="dev-desc">Python-based AI agent exploring agentic tool use, reasoning loops, and LLM integration patterns using the Google Gemini API.</div>
+            <a class="eco-link" href="https://github.com/ankamason/ai-agent-project" target="_blank">View on GitHub ↗</a>
+          </div>
+          <div class="dev-card">
+            <div class="dev-lang">Python</div>
+            <div class="dev-name">Static Site Generator</div>
+            <div class="dev-desc">Custom static site generator — markdown parsing, templating engine, and full HTML output pipeline built from scratch.</div>
+            <a class="eco-link" href="https://github.com/ankamason/static-site-generator" target="_blank">View on GitHub ↗</a>
+          </div>
+          <div class="dev-card">
+            <div class="dev-lang">Python</div>
+            <div class="dev-name">Bookbot</div>
+            <div class="dev-desc">Text analysis tool that reads any book and produces a character-frequency report. Boot.Dev project — foundational Python engineering.</div>
+            <a class="eco-link" href="https://github.com/ankamason/bookbot" target="_blank">View on GitHub ↗</a>
+          </div>
+          <div class="dev-card">
+            <div class="dev-lang">Python · Data Structures &amp; Algorithms</div>
+            <div class="dev-name">DSA Practice</div>
+            <div class="dev-desc">Ongoing practice repository — sorting, searching, trees, graphs, and algorithmic problem solving in Python.</div>
+            <a class="eco-link" href="https://github.com/ankamason/dsa_practice" target="_blank">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PUBLICATIONS ───────────────────────── -->
+      <section>
+        <p class="section-label">Publications &amp; editorial</p>
+        <div class="pub-list">
+
+          <div class="pub-item">
+            <div>
+              <div class="pub-year">2019</div>
+              <div class="pub-publisher">Brill · Academic Monograph</div>
+            </div>
+            <div>
+              <div class="pub-title">Where to from Here: Examining Conflict-Related and Relation Interaction Trauma</div>
+              <div class="pub-desc">An academic monograph examining the intersections of conflict-related trauma, relational dynamics, and institutional response — drawing on interdisciplinary research in psychology, law, and human rights.</div>
+              <a class="pub-link" href="https://brill.com/view/title/35186" target="_blank">brill.com/view/title/35186 ↗</a>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <div>
+              <div class="pub-year">2025</div>
+              <div class="pub-publisher">Apollo Magazine International · Issue 35</div>
+            </div>
+            <div>
+              <div class="pub-title">«Man of Metropolis»</div>
+              <div class="pub-desc">A daring quest for authenticity and vulnerability — a modern-day tale echoing Don Quixote. An essay on masculinity, identity, and the radical act of self-expression, introducing the concept of «Quiet Questing»: fearlessly embarking on a self-expressive journey, defying traditional norms. Can we envision vulnerability as the epitome of strength?</div>
+              <a class="pub-link" href="https://apollo-magazine.fr/assets/files/apollo-magazine-international_35.pdf" target="_blank">Read in Apollo Magazine ↗</a>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <div>
+              <div class="pub-year">2017</div>
+              <div class="pub-publisher">Literary Translation</div>
+            </div>
+            <div>
+              <div class="pub-title">«Du fou au batleur»</div>
+              <div class="pub-desc">French literature and poetry translation — French to English.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── CONFERENCES ────────────────────────── -->
+      <section>
+        <p class="section-label">Speaking &amp; conference presentations</p>
+        <div class="conf-grid">
+          <div class="conf-item">
+            <div class="conf-year-badge">2015</div>
+            <div class="conf-title">South-South Institute on Sexual Violence Against Men and Boys — Paper &amp; Facilitator, Data Collection &amp; Building the Evidence Base</div>
+            <div class="conf-loc">Phnom Penh, Cambodia</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-year-badge">2015</div>
+            <div class="conf-title">Fifth Global Conference: Trauma Theory &amp; Practice</div>
+            <div class="conf-loc">Lisbon, Portugal</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-year-badge">2015</div>
+            <div class="conf-title">First Global Conference: Intercultural Communication</div>
+            <div class="conf-loc">Lisbon, Portugal</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-year-badge">2014</div>
+            <div class="conf-title">First Global Conference: Sexuality, Oppression &amp; Human Rights</div>
+            <div class="conf-loc">Oxford, England</div>
+          </div>
+          <div class="conf-item">
+            <div class="conf-year-badge">2014</div>
+            <div class="conf-title">Fourth Global Conference: Trauma Theory &amp; Practice</div>
+            <div class="conf-loc">Prague, Czech Republic</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SKILLS ────────────────────────────── -->
+      <section>
+        <p class="section-label">Skills</p>
+        <div class="skills-grid">
+          <div>
+            <div class="skill-group-label">Building</div>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>Go</li>
+              <li>Flask · Jinja2</li>
+              <li>Supabase · PostgreSQL</li>
+              <li>AI agent development</li>
+              <li>LLM integration</li>
+              <li>Data engineering</li>
+              <li>Algorithmic ranking systems</li>
+            </ul>
+          </div>
+          <div>
+            <div class="skill-group-label">Domain expertise</div>
+            <ul class="skill-list">
+              <li>ML/AI product strategy</li>
+              <li>Legal tech</li>
+              <li>Legal research &amp; analysis</li>
+              <li>Document review</li>
+              <li>Patent translation</li>
+              <li>Fragrance &amp; perfumery</li>
+              <li>Cultural analysis</li>
+              <li>Interdisciplinary research</li>
+            </ul>
+          </div>
+          <div>
+            <div class="skill-group-label">Languages</div>
+            <ul class="skill-list">
+              <li>English — native</li>
+              <li>French — fluent</li>
+              <li>German — fluent</li>
+              <li>Spanish (translation)</li>
+              
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── EDUCATION ──────────────────────────── -->
+      <section>
+        <p class="section-label">Education</p>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">Juris Doctor (JD)</div>
+            <div class="edu-school">Western New England University</div>
+          </div>
+          <div class="edu-year">2011</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">Advanced Paralegal Certification</div>
+            <div class="edu-school">Bay Path College</div>
+          </div>
+          <div class="edu-year">2007</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-degree">Bachelor of Arts — Music &amp; Multicultural Performance Production</div>
+            <div class="edu-school">University of Massachusetts · BDIC</div>
+          </div>
+          <div class="edu-year">2006</div>
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-name">Anka Mason</div>
+      <div class="footer-links">
+        <a href="mailto:ankamason@gmail.com">ankamason@gmail.com</a>
+        <a href="https://github.com/ankamason" target="_blank">GitHub</a>
+        <a href="https://ankamason-perfume-app.surge.sh/" target="_blank">My Notes App</a>
+        <a href="https://brill.com/view/title/35186" target="_blank">Brill, 2019</a>
+        <a href="https://apollo-magazine.fr/assets/files/apollo-magazine-international_35.pdf" target="_blank">Apollo Magazine</a>
+      </div>
+      <p>Berlin, Germany · Developer · Founder · Writer · JD</p>
+    </div>
+  </footer>
+
+</body>
+</html>
